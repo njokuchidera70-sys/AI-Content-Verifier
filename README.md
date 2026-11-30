@@ -1,50 +1,57 @@
-# [Project Name]
+# AI Content Verifier
 
-[One or two sentences: what the system does and who it is for.]
+AI Content Verifier is a Django web app where a user uploads an image and the system checks it for C2PA content credentials, then shows a clear verdict. It is for people who buy and sell online or use dating apps and want to know where an image came from.
 
-**Learner:** [Full name] · **Student number:** [number] · **Supervisor:** [name]
+**Learner:** Chidera Njoku · **Student number:** 0705026441083 · **Supervisor:** Mr. Jeff
 
 ## Problem
 
-[Two or three sentences describing the problem the system solves.]
+It is hard to tell if an image was made by AI, edited, or taken straight from a camera. Most people just guess. This app reads the credentials attached to the image file and explains what they show, and what they do not prove.
 
 ## Features
 
-- [Feature 1]
-- [Feature 2]
-- [Feature 3]
+- Register, log in and log out
+- Upload an image (JPEG, PNG and other supported types)
+- Check the image for C2PA content credentials using Python
+- Show a verdict in a few seconds, with a plain-language explanation, the signer and the tool used (where available)
+- Four verdicts, including "Credentials invalid or tampered" for images whose credentials fail validation
+- Save every scan so users can see their history on a My Scans page
+- Scan details page, and users can delete their own scans
+- Admin page to view and manage all scans, with filters by verdict and date
+- Friendly error messages for corrupt files and unsupported formats
+
+Note: an image with no credentials is shown as "unknown", not "real". Valid credentials show who signed the image and what was done to it, not that the scene is real.
 
 ## User Roles
 
 | Role | What they can do |
 | --- | --- |
-| [Role 1] | [Permissions] |
-| [Role 2] | [Permissions] |
+| User | Register, log in, upload images, see their own scans, delete their own scans |
+| Admin | Everything a user can do, plus view and manage all scans in the Django admin |
 
 ## Tech Stack
 
 | Part | Technology |
 | --- | --- |
-| Language | Python [version] |
-| Framework | Django [version] |
-| Database | [SQLite / MySQL / PostgreSQL] |
-| Frontend | [Django templates and Bootstrap / React] |
+| Language | Python 3.14 |
+| Framework | Django 6.1 |
+| Database | SQLite |
+| Frontend | Django templates and CSS |
+| C2PA reading | c2pa-python library |
 | Testing | Django test framework |
 
 ## Setup
 
 ### Requirements
 
-- Python [version]
+- Python 3.10 or newer
 - Git
-- [MySQL / PostgreSQL, if used]
-- [Node.js, if the project has a React frontend]
 
 ### Installation
 
 ```bash
-git clone https://github.com/[username]/[repository].git
-cd [repository]
+git clone https://github.com/njokuchidera70-sys/AI-Content-Verifier.git
+cd AI-Content-Verifier
 python -m venv venv
 # Windows
 venv\Scripts\activate
@@ -68,12 +75,11 @@ cp .env.example .env
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated host names |
 | `DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | Database connection |
 
-### Database and demo data
+### Database
 
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
-python manage.py loaddata [demo_data.json]   # if provided
 ```
 
 ### Run the application
@@ -92,7 +98,7 @@ python manage.py test
 
 ## Demo Accounts
 
-Demo accounts are created by the demo data. Ask your supervisor for the login details; do not publish passwords in this file.
+Create your own admin account with `createsuperuser`. Ask your supervisor for any demo login details. Do not publish passwords in this file.
 
 ## Project Documents
 
@@ -106,4 +112,4 @@ Demo accounts are created by the demo data. Ask your supervisor for the login de
 
 ## Screenshots
 
-[Add screenshots of the main pages here.]
+Screenshots will be added when the main pages are done.
