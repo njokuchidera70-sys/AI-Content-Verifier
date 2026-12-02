@@ -12,7 +12,7 @@
     <a class="brand" href="{% url 'home' %}">AI Content Verifier</a>
     <nav>
   <a href="{% url 'home' %}">Home</a>
-  <a href="#">Upload</a>
+  <a href="{% url 'upload' %}">Upload</a>
   <a href="#">My Scans</a>
   {% if user.is_authenticated %}
     <form method="post" action="{% url 'logout' %}" class="logout-form">

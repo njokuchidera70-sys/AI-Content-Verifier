@@ -53,3 +53,14 @@ body {
   font-size: 1rem;
   padding: 0;
 }
+
+.success {
+  background: #e6f4ea;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+.errorlist {
+  color: #b00020;
+  padding-left: 16px;
+}
