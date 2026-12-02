@@ -136,3 +136,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 MAX_UPLOAD_SIZE = 10 * 1024 * 1024  # 10 MB
 ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"

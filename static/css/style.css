@@ -39,3 +39,17 @@ body {
   color: #666;
   padding: 24px 16px;
 }
+
+.logout-form {
+  display: inline;
+  margin-left: 16px;
+}
+
+.logout-form button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+}
