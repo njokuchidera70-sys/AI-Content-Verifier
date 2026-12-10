@@ -50,3 +50,8 @@ def upload(request):
     else:
         form = UploadForm()
     return render(request, "upload.html", {"form": form, "result": result})
+
+@login_required
+def my_scans(request):
+    scans = Scan.objects.filter(user=request.user)
+    return render(request, "my_scans.html", {"scans": scans})

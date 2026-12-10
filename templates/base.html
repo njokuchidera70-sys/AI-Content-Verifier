@@ -13,7 +13,7 @@
     <nav>
   <a href="{% url 'home' %}">Home</a>
   <a href="{% url 'upload' %}">Upload</a>
-  <a href="#">My Scans</a>
+  <a href="{% url 'my_scans' %}">My Scans</a>
   {% if user.is_authenticated %}
     <form method="post" action="{% url 'logout' %}" class="logout-form">
       {% csrf_token %}
