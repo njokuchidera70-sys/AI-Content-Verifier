@@ -4,6 +4,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 
 from .forms import UploadForm
+from .c2pa_reader import read_credentials
+from .models import Scan
 
 
 def home(request):
@@ -29,7 +31,22 @@ def upload(request):
         form = UploadForm(request.POST, request.FILES)
         if form.is_valid():
             image = form.cleaned_data["image"]
-            result = {"name": image.name, "size_kb": round(image.size / 1024)}
+            scan = Scan.objects.create(
+                user=request.user,
+                image=image,
+                verdict=Scan.Verdict.NO_CREDENTIALS,
+            )
+            found = read_credentials(scan.image.path)
+            scan.verdict = found["verdict"]
+            scan.signer = found["signer"]
+            scan.generator_tool = found["generator_tool"]
+            scan.details = found["details"]
+            scan.save()
+            result = {
+                "name": image.name,
+                "size_kb": round(image.size / 1024),
+                "scan": scan,
+            }
     else:
         form = UploadForm()
     return render(request, "upload.html", {"form": form, "result": result})
