@@ -10,4 +10,5 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("upload/", views.upload, name="upload"),
     path("scans/", views.my_scans, name="my_scans"),
+    path("scans/<int:pk>/", views.scan_detail, name="scan_detail"),
 ]

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Scan details{% endblock %}
+
+{% block content %}
+<h1>Scan details</h1>
+<p><a href="{% url 'my_scans' %}">&larr; Back to My Scans</a></p>
+
+<img src="{{ scan.image.url }}" alt="Uploaded image" class="detail-image">
+
+<table class="scan-table">
+  <tr><th>Result</th><td>{{ scan.get_verdict_display }}</td></tr>
+  <tr><th>Date</th><td>{{ scan.created_at|date:"j M Y, H:i" }}</td></tr>
+  <tr><th>Signed by</th><td>{{ scan.signer|default:"-" }}</td></tr>
+  <tr><th>Made with</th><td>{{ scan.generator_tool|default:"-" }}</td></tr>
+  {% for key, value in scan.details.items %}
+  <tr><th>{{ key }}</th><td>{{ value|default:"-" }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

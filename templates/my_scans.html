@@ -13,6 +13,7 @@
     <th>Result</th>
     <th>Signed by</th>
     <th>Made with</th>
+    <th></th>
   </tr>
   {% for scan in scans %}
   <tr>
@@ -21,6 +22,7 @@
     <td>{{ scan.get_verdict_display }}</td>
     <td>{{ scan.signer|default:"-" }}</td>
     <td>{{ scan.generator_tool|default:"-" }}</td>
+    <td><a href="{% url 'scan_detail' scan.pk %}">View</a></td>
   </tr>
   {% endfor %}
 </table>

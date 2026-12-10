@@ -1,7 +1,7 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import UploadForm
 from .c2pa_reader import read_credentials
@@ -55,3 +55,8 @@ def upload(request):
 def my_scans(request):
     scans = Scan.objects.filter(user=request.user)
     return render(request, "my_scans.html", {"scans": scans})
+
+@login_required
+def scan_detail(request, pk):
+    scan = get_object_or_404(Scan, pk=pk, user=request.user)
+    return render(request, "scan_detail.html", {"scan": scan})
