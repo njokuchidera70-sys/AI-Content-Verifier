@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Upload an image{% endblock %}
+
+{% block content %}
+<h1>Upload an image</h1>
+<p>Choose a JPEG, PNG or WebP image, up to 10 MB.</p>
+
+{% if result %}
+<p class="success">Image accepted: {{ result.name }} ({{ result.size_kb }} KB).</p>
+<p>Result: {{ result.scan.get_verdict_display }}</p>
+{% if result.scan.signer %}<p>Signed by: {{ result.scan.signer }}</p>{% endif %}
+{% if result.scan.generator_tool %}<p>Made with: {{ result.scan.generator_tool }}</p>{% endif %}
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Check image</button>
+</form>
+{% endblock %}
