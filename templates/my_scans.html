@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My Scans{% endblock %}
+
+{% block content %}
+<h1>My Scans</h1>
+
+{% if scans %}
+<table class="scan-table">
+  <tr>
+    <th>Image</th>
+    <th>Date</th>
+    <th>Result</th>
+    <th>Signed by</th>
+    <th>Made with</th>
+    <th></th>
+  </tr>
+  {% for scan in scans %}
+  <tr>
+    <td><img src="{{ scan.image.url }}" alt="Uploaded image" width="60"></td>
+    <td>{{ scan.created_at|date:"j M Y, H:i" }}</td>
+    <td>{{ scan.get_verdict_display }}</td>
+    <td>{{ scan.signer|default:"-" }}</td>
+    <td>{{ scan.generator_tool|default:"-" }}</td>
+    <td><a href="{% url 'scan_detail' scan.pk %}">View</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>You haven't checked any images yet. <a href="{% url 'upload' %}">Upload one</a>.</p>
+{% endif %}
+{% endblock %}
